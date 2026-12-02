@@ -1,0 +1,27 @@
+[package]
+name = "elfscope-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+elfscope-core = { path = "../crates/elfscope-core", features = ["elf", "pe"] }
+
+[[bin]]
+name = "parse_elf"
+path = "fuzz_targets/parse_elf.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "parse_pe"
+path = "fuzz_targets/parse_pe.rs"
+test = false
+doc = false
+
+[workspace]
+members = ["."]

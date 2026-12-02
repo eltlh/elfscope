@@ -1,0 +1,19 @@
+[package]
+name = "elfscope-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["elf"]
+elf = ["object/elf"]
+pe = ["object/pe"]
+
+[dependencies]
+object.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
